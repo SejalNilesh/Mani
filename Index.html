@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Property Post Maker — MANI Land & Housing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+  :root{
+
+    --navy:#122036;
+
+    --navy-deep:#0c1830;
+
+    --cream:#f3efe6;
+
+    --ink:#20242c;
+
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+
+    margin:0;
+
+    font-family:'Inter',sans-serif;
+
+    background: linear-gradient(180deg,#eef0f4,#dfe3ea);
+
+    min-height:100vh;
+
+    color:var(--ink);
+
+  }
+
+  .site-header{
+
+    background:var(--navy-deep);
+
+    padding:12px 28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:14px;
+
+  }
+
+  .site-header .htext{color:#f3efe6;}
+
+  .site-header .htext .h-eyebrow{
+
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+
+    color:#d9b96a;font-weight:700;margin:0;
+
+  }
+
+  .site-header .htext h1{
+
+    margin:0;font-size:20px;color:#fff; line-height:1.2;
+
+  }
+
+  .site-header .builtby{
+
+    color:#d9b96a;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    letter-spacing:0.04em;
+
+    white-space:nowrap;
+
+    opacity:0.95;
+
+  }
+
+  .wrap{
+
+    max-width:1180px;
+
+    margin:0 auto;
+
+    padding:18px 20px 24px;
+
+  }
+
+  .app{
+
+    display:grid;
+
+    grid-template-columns: minmax(310px,420px) 1fr;
+
+    gap:22px;
+
+    align-items:start;
+
+  }
+
+  .panel{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:22px 22px 20px;
+
+    box-shadow:0 20px 50px rgba(18,32,54,0.10);
+
+  }
+
+  .preview-col{
+
+    position:sticky;
+
+    top:12px;
+
+  }
+
+  @media (max-width: 860px){
+
+    .app{ grid-template-columns: 1fr; }
+
+    .preview-col{ position:static; order:-1; }
+
+  }
+
+  .sub{
+
+    font-size:13px;
+
+    color:#6b7280;
+
+    margin:0 0 18px;
+
+    line-height:1.45;
+
+  }
+
+  label{
+
+    display:block;
+
+    font-size:12.5px;
+
+    font-weight:700;
+
+    letter-spacing:.03em;
+
+    color:var(--navy);
+
+    margin:12px 0 6px;
+
+  }
+
+  label .hint{
+
+    font-weight:500;
+
+    color:#8a8f98;
+
+    text-transform:none;
+
+    letter-spacing:0;
+
+  }
+
+  input[type="text"], textarea{
+
+    width:100%;
+
+    border:1.5px solid #e3e2dc;
+
+    border-radius:10px;
+
+    padding:10px 12px;
+
+    font-family:'Inter',sans-serif;
+
+    font-size:14px;
+
+    color:var(--ink);
+
+    background:#fbfaf7;
+
+    transition:border-color .15s;
+
+  }
+
+  input:focus, textarea:focus{
+
+    outline:none;
+
+    border-color:#b08d3e;
+
+    background:#fff;
+
+  }
+
+  textarea{resize:vertical;min-height:56px;}
+
+ 
+
+  .filerow{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    border:1.5px dashed #d8d6cc;
+
+    border-radius:10px;
+
+    padding:12px 14px;
+
+    background:#fbfaf7;
+
+  }
+
+  .filerow input[type="file"]{font-size:12.5px;max-width:100%;}
+
+  .filerow button{
+
+    font-size:12px;
+
+    font-weight:700;
+
+    background:none;
+
+    border:1px solid #d8d6cc;
+
+    padding:6px 10px;
+
+    border-radius:8px;
+
+    color:#6b7280;
+
+    cursor:pointer;
+
+  }
+
+ 
+
+  .btnrow{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:18px;
+
+    flex-wrap:wrap;
+
+  }
+
+  button{
+
+    font-family:'Inter',sans-serif;
+
+    font-weight:700;
+
+    font-size:14px;
+
+    letter-spacing:.02em;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:13px 20px;
+
+    cursor:pointer;
+
+    transition:transform .12s, box-shadow .12s;
+
+  }
+
+  button:active{transform:scale(0.98);}
+
+  #genBtn{
+
+    background:var(--navy);
+
+    color:#e9dfc4;
+
+    flex:1;
+
+  }
+
+  #genBtn:hover{box-shadow:0 8px 18px rgba(18,32,54,0.28);}
+
+  #dlBtn{
+
+    background:#b08d3e;
+
+    color:#12203a;
+
+  }
+
+  #dlBtn:hover{box-shadow:0 8px 18px rgba(176,141,62,0.35);}
+
+  #dlBtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+
+  .brandnote{
+
+    margin-top:20px;
+
+    font-size:12px;
+
+    color:#9a9ea6;
+
+    line-height:1.6;
+
+    border-top:1px solid #eee;
+
+    padding-top:16px;
+
+  }
+
+  .preview-wrap{
+
+    flex:1 1 380px;
+
+    min-width:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+  }
+
+  #card{
+
+    width:100%;
+
+    max-width:360px;
+
+    border-radius:14px;
+
+    box-shadow:0 24px 60px rgba(18,32,54,0.28);
+
+    display:block;
+
+  }
+
+  .caption{
+
+    font-size:12.5px;
+
+    color:#8a8f98;
+
+    margin-top:14px;
+
+    text-align:center;
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+ 
+
+<header class="site-header">
+
+  <div class="htext">
+
+    <p class="h-eyebrow">For MANI Land &amp; Housing</p>
+
+    <h1>Property Post Maker</h1>
+
+  </div>
+
+  <div class="builtby">Built by Sejal</div>
+
+</header>
+
+ 
+
+<div class="wrap">
+
+<div class="app">
+
+ 
+
+  <div class="panel">
+
+    <p class="sub">Fill the 4 fields. Layout, blob overlay, logo mark, and contact line are added automatically.</p>
+
+ 
+
+    <label>Property &amp; Type</label>
+
+    <input type="text" id="f_title" maxlength="80" value="On Demand 4BHK &amp; 5BHK Vastu Compliant Villas">
+
+ 
+
+    <label>Location</label>
+
+    <input type="text" id="f_location" maxlength="60" value="Ansal Golf City, Lucknow">
+
+ 
+
+    <label>Price</label>
+
+    <input type="text" id="f_price" maxlength="30" value="₹2.5 Cr onwards">
+
+ 
+
+    <label>Highlights <span class="hint">— separate with commas</span></label>
+
+    <textarea id="f_highlights" maxlength="120">Corner plot, Ready to move, Details on request</textarea>
+
+ 
+
+    <label>Property Photo <span class="hint">— optional, for the background</span></label>
+
+    <div class="filerow">
+
+      <input type="file" id="f_photo" accept="image/*">
+
+      <button id="clearPhoto" type="button">Clear</button>
+
+    </div>
+
+ 
+
+    <div class="btnrow">
+
+      <button id="genBtn">Generate post</button>
+
+      <button id="dlBtn" disabled>Download PNG</button>
+
+    </div>
+
+ 
+
+    <p class="brandnote">Brand is set to MANI Land &amp; Housing based on your logo. Contact line is a placeholder — set <code>CONTACT</code> at the top of the script to your real number so nothing needs typing at generation time.</p>
+
+  </div>
+
+ 
+
+  <div class="preview-col">
+
+    <div class="preview-wrap">
+
+      <canvas id="card" width="1080" height="1350"></canvas>
+
+      <p class="caption">1080 × 1350 — sized for Instagram / WhatsApp status</p>
+
+    </div>
+
+  </div>
+
+ 
+
+</div>
+
+</div>
+
+ 
+
+<script>
+
+// ---- Hardcoded branding (no typing needed at generation time) ----
+
+const BRAND_TOP    = "MANI";
+
+const BRAND_SUB    = "LAND & HOUSING";
+
+const CONTACT      = "+91 98765 43210";
+
+ 
+
+const canvas = document.getElementById('card');
+
+const ctx = canvas.getContext('2d');
+
+const W = canvas.width, H = canvas.height;
+
+ 
+
+let uploadedImg = null;
+
+ 
+
+const defaultPhoto = new Image();
+
+defaultPhoto.onload = () => {
+
+  uploadedImg = defaultPhoto;
+
+};
+
+defaultPhoto.src = 'Affordable-Housing-Project-AHP-in-Rewari.jpg';
+
+ 
+
+document.getElementById('f_photo').addEventListener('change', (e)=>{
+
+  const file = e.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = (ev)=>{
+
+    const img = new Image();
+
+    img.onload = ()=>{ uploadedImg = img; };
+
+    img.src = ev.target.result;
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+document.getElementById('clearPhoto').addEventListener('click', ()=>{
+
+  uploadedImg = null;
+
+  document.getElementById('f_photo').value = '';
+
+});
+
+ 
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+
+  const words = text.split(' ');
+
+  let line = '', lines = [];
+
+  for(let n=0;n<words.length;n++){
+
+    const test = line + words[n] + ' ';
+
+    if(ctx.measureText(test).width > maxWidth && n>0){
+
+      lines.push(line.trim());
+
+      line = words[n] + ' ';
+
+    } else {
+
+      line = test;
+
+    }
+
+  }
+
+  lines.push(line.trim());
+
+  lines.forEach((l,i)=> ctx.fillText(l, x, y + i*lineHeight));
+
+  return lines.length;
+
+}
+
+ 
+
+function drawCover(ctx, img, x, y, w, h){
+
+  const ir = img.width / img.height, tr = w / h;
+
+  let sx,sy,sw,sh;
+
+  if(ir > tr){ sh = img.height; sw = sh*tr; sy=0; sx=(img.width-sw)/2; }
+
+  else { sw = img.width; sh = sw/tr; sx=0; sy=(img.height-sh)/2; }
+
+  ctx.drawImage(img, sx,sy,sw,sh, x,y,w,h);
+
+}
+
+ 
+
+function drawPlaceholderBg(){
+
+  const g = ctx.createLinearGradient(0,0,W,H);
+
+  g.addColorStop(0,'#dcd6c6');
+
+  g.addColorStop(1,'#b9c2c8');
+
+  ctx.fillStyle = g;
+
+  ctx.fillRect(0,0,W,H);
+
+  // soft abstract building silhouette so an empty state still looks intentional
+
+  ctx.save();
+
+  ctx.globalAlpha = 0.18;
+
+  ctx.fillStyle = '#12203a';
+
+  ctx.fillRect(120,520,260,420);
+
+  ctx.fillRect(420,420,300,520);
+
+  ctx.fillRect(760,600,200,340);
+
+  ctx.restore();
+
+}
+
+ 
+
+// stacked wave-bar mark, echoing the MANI logo
+
+function drawWaveMark(cx, cy, size, color){
+
+  ctx.save();
+
+  ctx.translate(cx - size/2, cy - size/2);
+
+  ctx.fillStyle = color;
+
+  const bars = 4;
+
+  const gap = size*0.06;
+
+  const barH = (size - gap*(bars-1)) / bars;
+
+  const widths = [0.55, 0.78, 0.95, 0.68]; // relative widths, echoes uneven wave lengths
+
+  for(let i=0;i<bars;i++){
+
+    const y = i*(barH+gap);
+
+    const w = size*widths[i];
+
+    ctx.beginPath();
+
+    ctx.moveTo(0,y);
+
+    ctx.lineTo(w*0.82, y);
+
+    ctx.quadraticCurveTo(w, y+barH*0.5, w*0.82, y+barH);
+
+    ctx.lineTo(0, y+barH);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+  }
+
+  ctx.restore();
+
+}
+
+ 
+
+function roundRect(ctx,x,y,w,h,r){
+
+  ctx.beginPath();
+
+  ctx.moveTo(x+r,y);
+
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+
+  ctx.arcTo(x,y+h,x,y,r);
+
+  ctx.arcTo(x,y,x+w,y,r);
+
+  ctx.closePath();
+
+}
+
+ 
+
+function draw(){
+
+  const title = document.getElementById('f_title').value.trim() || 'Property Title';
+
+  const location = document.getElementById('f_location').value.trim() || 'Location';
+
+  const price = document.getElementById('f_price').value.trim() || 'Price on request';
+
+  const highlights = document.getElementById('f_highlights').value
+
+    .split(',').map(s=>s.trim()).filter(Boolean);
+
+ 
+
+  ctx.clearRect(0,0,W,H);
+
+ 
+
+  // --- background: uploaded photo, cover-fit, or placeholder ---
+
+  if(uploadedImg){
+
+    drawCover(ctx, uploadedImg, 0,0,W,H);
+
+  } else {
+
+    drawPlaceholderBg();
+
+  }
+
+ 
+
+  // subtle darken for text legibility at top
+
+  const topFade = ctx.createLinearGradient(0,0,0,220);
+
+  topFade.addColorStop(0,'rgba(10,18,32,0.35)');
+
+  topFade.addColorStop(1,'rgba(10,18,32,0)');
+
+  ctx.fillStyle = topFade;
+
+  ctx.fillRect(0,0,W,220);
+
+ 
+
+  // --- organic navy blob, sweeping from left edge across the lower half ---
+
+  ctx.beginPath();
+
+  ctx.moveTo(0, 0.60*H);
+
+  ctx.bezierCurveTo(0.30*W, 0.44*H, 0.55*W, 0.50*H, 0.66*W, 0.60*H);
+
+  ctx.bezierCurveTo(0.78*W, 0.68*H, 0.74*W, 0.88*H, 0.62*W, H);
+
+  ctx.lineTo(0,H);
+
+  ctx.closePath();
+
+  ctx.fillStyle = 'rgba(11,21,36,0.94)';
+
+  ctx.fill();
+
+ 
+
+  // thin accent lines, top-left of the blob text block (signature motif)
+
+  const lineX = 78, lineYStart = 0.655*H;
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+
+  [0, 16, 30].forEach((offset,i)=>{
+
+    ctx.lineWidth = i===0 ? 3 : 1.5;
+
+    const w = 190 - i*40;
+
+    ctx.beginPath();
+
+    ctx.moveTo(lineX, lineYStart + offset);
+
+    ctx.lineTo(lineX + w, lineYStart + offset);
+
+    ctx.stroke();
+
+  });
+
+ 
+
+  // --- headline (Property & Type) ---
+
+  ctx.fillStyle = '#f6f3ea';
+
+  ctx.font = '700 46px Poppins';
+
+  let cy = lineYStart + 74;
+
+  const maxTextW = 0.56*W;
+
+  const titleLines = wrapText(ctx, title, lineX, cy, maxTextW, 54);
+
+  cy += titleLines*54 + 18;
+
+ 
+
+  // --- price, bold accent ---
+
+  ctx.fillStyle = '#d9b96a';
+
+  ctx.font = '700 34px Poppins';
+
+  ctx.fillText(price, lineX, cy);
+
+  cy += 54;
+
+ 
+
+  // --- location + highlights, lighter regular line(s) ---
+
+  ctx.fillStyle = 'rgba(240,238,230,0.88)';
+
+  ctx.font = '400 24px Inter';
+
+  const detailText = [location, ...highlights].join('   ·   ');
+
+  cy += 8;
+
+  wrapText(ctx, detailText, lineX, cy, maxTextW, 34);
+
+ 
+
+  // --- contact line, small, near bottom of blob ---
+
+  ctx.fillStyle = 'rgba(217,185,106,0.95)';
+
+  ctx.font = '600 22px Inter';
+
+  ctx.fillText('Contact  ' + CONTACT, lineX, H - 70);
+
+ 
+
+  // --- logo lockup, bottom-right, over the photo ---
+
+  const badgeSize = 96;
+
+  const badgeX = W - 70 - badgeSize, badgeY = H - 70 - badgeSize;
+
+  ctx.fillStyle = 'rgba(11,21,36,0.92)';
+
+  roundRect(ctx, badgeX, badgeY, badgeSize, badgeSize, 6);
+
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+
+  ctx.lineWidth = 1.5;
+
+  roundRect(ctx, badgeX, badgeY, badgeSize, badgeSize, 6);
+
+  ctx.stroke();
+
+  drawWaveMark(badgeX + badgeSize/2, badgeY + badgeSize/2 - 4, badgeSize*0.6, '#ffffff');
+
+ 
+
+  ctx.textAlign = 'right';
+
+  ctx.fillStyle = '#ffffff';
+
+  ctx.font = '700 30px Poppins';
+
+  ctx.fillText(BRAND_TOP, badgeX - 16, badgeY + 42);
+
+  ctx.font = '600 13px Inter';
+
+  ctx.save();
+
+  ctx.letterSpacing = '2px';
+
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+
+  ctx.fillText(BRAND_SUB, badgeX - 16, badgeY + 62);
+
+  ctx.restore();
+
+  ctx.textAlign = 'left';
+
+ 
+
+  document.getElementById('dlBtn').disabled = false;
+
+}
+
+ 
+
+document.getElementById('genBtn').addEventListener('click', draw);
+
+document.getElementById('dlBtn').addEventListener('click', ()=>{
+
+  const link = document.createElement('a');
+
+  link.download = 'property-post.png';
+
+  link.href = canvas.toDataURL('image/png');
+
+  link.click();
+
+});
+
+ 
+
+function blankCanvas(){
+
+  ctx.clearRect(0,0,W,H);
+
+  ctx.fillStyle = '#f3efe6';
+
+  ctx.fillRect(0,0,W,H);
+
+  document.getElementById('dlBtn').disabled = true;
+
+}
+
+blankCanvas();
+
+</script>
+
+ 
+
+</body>
+
+</html>
+
+ 
+
+
+​​​​
